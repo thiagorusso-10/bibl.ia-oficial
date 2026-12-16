@@ -180,13 +180,19 @@ export function PdfEbookViewer({ fileUrl, isSample = false, isLandscape = false,
 
     return (
         <div ref={containerRef} className="w-full flex flex-col items-center pb-20">
-            {/* 🐛 DEBUG VISUAL 🐛 */}
-            <div className={`w-full max-w-2xl px-4 py-2 mt-4 mb-6 rounded-md font-mono text-xs md:text-sm font-bold flex justify-between uppercase border-2 border-black shadow-[4px_4px_0_#000] z-40
-                ${isSample ? "bg-[#FDA4AF] text-black" : "bg-[#86EFAC] text-black"}
-            `}>
-                <span>Modo Atual: {isSample ? "AMOSTRA ATIVA!" : "ACESSO TOTAL LIBERADO!"}</span>
-                <span>Páginas: {numPages === 0 ? "?" : `${renderPages}/${numPages}`}</span>
-            </div>
+            {isSample && (
+                <div className="w-full max-w-2xl px-4 py-2.5 mt-2 mb-6 bg-[#FDE047] text-black text-sm font-bold flex flex-wrap items-center justify-between gap-2 border-2 border-black shadow-[4px_4px_0_#000] z-40">
+                    <span>
+                        Amostra gratuita · {numPages === 0 ? "carregando..." : `${renderPages} de ${numPages} páginas`}
+                    </span>
+                    <Link
+                        href="/precos"
+                        className="underline decoration-2 underline-offset-4 hover:text-zinc-700 transition-colors duration-200 ease-out"
+                    >
+                        Liberar acesso completo
+                    </Link>
+                </div>
+            )}
 
             <Document
                 file={fileUrl}
@@ -198,11 +204,17 @@ export function PdfEbookViewer({ fileUrl, isSample = false, isLandscape = false,
                     </div>
                 }
                 error={
-                    <div className="flex flex-col items-center justify-center py-32 gap-4">
-                        <p className="text-red-500 font-black text-lg">Erro ao carregar o PDF.</p>
-                        <a href={fileUrl} download className="text-blue-600 mt-2 underline font-bold">
-                            Tentar Baixar PDF Diretamente
-                        </a>
+                    <div className="flex flex-col items-center justify-center py-32 gap-4 text-center px-4">
+                        <p className="text-red-600 font-black text-lg">Não foi possível carregar a visualização agora.</p>
+                        {!isSample ? (
+                            <a href={fileUrl} download className="text-blue-600 mt-2 underline font-bold">
+                                Baixar PDF diretamente
+                            </a>
+                        ) : (
+                            <Link href="/precos" className="text-current underline decoration-2 underline-offset-4 font-bold">
+                                Recarregue a página ou veja os planos disponíveis
+                            </Link>
+                        )}
                     </div>
                 }
                 className="w-full flex flex-col items-center gap-2"
@@ -231,7 +243,7 @@ export function PdfEbookViewer({ fileUrl, isSample = false, isLandscape = false,
                             A leitura completa deste conteúdo está reservada para assinantes do material completo. Destrave todos os capítulos instantaneamente!
                         </p>
                         <Link href="/precos">
-                            <button className="bg-black text-white hover:bg-[#10B981] hover:text-black hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all px-8 py-5 text-xl font-black uppercase tracking-widest border-2 border-black inline-flex items-center gap-3 shadow-[6px_6px_0px_0px_rgba(0,0,0,0.3)]">
+                            <button className="bg-black text-white hover:bg-[#10B981] hover:text-black hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-[transform,background-color,color,box-shadow] duration-200 ease-out px-8 py-5 text-xl font-black uppercase tracking-widest border-2 border-black inline-flex items-center gap-3 shadow-[6px_6px_0px_0px_rgba(0,0,0,0.3)]">
                                 Destravar Acesso <ArrowRight className="w-6 h-6" strokeWidth={3} />
                             </button>
                         </Link>

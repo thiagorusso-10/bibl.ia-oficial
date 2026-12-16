@@ -54,14 +54,20 @@ export function LandingClient({ products }: { products: ProductCard[] }) {
                         BIBL.IA
                     </span>
                 </Link>
-                <div className="flex gap-4">
+                <div className="flex items-center gap-2 sm:gap-4">
+                    <Link
+                        href="#amostra"
+                        className="hidden sm:inline-flex items-center font-bold text-sm text-black hover:underline decoration-2 underline-offset-4 px-2 py-1 transition-colors duration-200 ease-out"
+                    >
+                        Amostra grátis
+                    </Link>
                     <Link href="/sign-in">
-                        <NeoButton variant="outline" size="sm" className="font-bold border-2 border-black bg-white hover:bg-zinc-100 transition-colors px-3 md:px-4">
+                        <NeoButton variant="outline" size="sm" className="font-bold border-2 border-black bg-white hover:bg-zinc-100 transition-colors duration-200 ease-out px-3 md:px-4">
                             Entrar
                         </NeoButton>
                     </Link>
                     <Link href="#planos">
-                        <NeoButton variant="primary" size="sm" className="bg-[#10B981] text-black hover:bg-black hover:text-[#10B981] border-2 border-black font-black uppercase shadow-[4px_4px_0px_0px_#000] hover:shadow-none transition-all">
+                        <NeoButton variant="primary" size="sm" className="bg-[#10B981] text-black hover:bg-black hover:text-[#10B981] border-2 border-black font-black uppercase shadow-[4px_4px_0px_0px_#000] hover:shadow-none transition-colors duration-200 ease-out">
                             Ver Planos
                         </NeoButton>
                     </Link>
@@ -103,20 +109,27 @@ export function LandingClient({ products }: { products: ProductCard[] }) {
                                 A única plataforma que une <strong>Teologia Viva</strong> para você e o <strong>Kit Fun Bible</strong> para as crianças, sem complicação e com design impecável.
                             </p>
 
-                            <div className="flex flex-col sm:flex-row gap-6">
-                                <Link href="#planos">
-                                    <NeoButton variant="primary" size="lg" className="w-full sm:w-auto bg-black text-white hover:bg-[#10B981] hover:text-black text-xl py-8 px-10 font-black uppercase shadow-[8px_8px_0px_0px_rgba(0,0,0,0.2)] hover:shadow-none transition-all flex items-center justify-center gap-3">
-                                        Quero Ter Acesso  <ArrowRight className="w-6 h-6" strokeWidth={3} />
+                            <div className="flex flex-col sm:flex-row gap-4">
+                                <Link href="/read/o-plano-de-redencao?from=home" className="w-full sm:w-auto">
+                                    <NeoButton variant="primary" size="lg" className="w-full sm:w-auto bg-[#FDE047] text-black hover:bg-[#10B981] border-4 border-black text-lg sm:text-xl py-7 px-8 font-black uppercase shadow-[6px_6px_0px_0px_#000] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[4px_4px_0px_0px_#000] transition-[transform,background-color,box-shadow] duration-200 ease-out flex items-center justify-center gap-3">
+                                        <BookOpen className="w-6 h-6 shrink-0" strokeWidth={3} />
+                                        Ler amostra grátis
+                                    </NeoButton>
+                                </Link>
+                                <Link href="#planos" className="w-full sm:w-auto">
+                                    <NeoButton variant="primary" size="lg" className="w-full sm:w-auto bg-black text-white hover:bg-zinc-800 border-4 border-black text-lg sm:text-xl py-7 px-8 font-black uppercase shadow-[6px_6px_0px_0px_rgba(0,0,0,0.25)] hover:shadow-none transition-[transform,background-color,box-shadow] duration-200 ease-out flex items-center justify-center gap-3">
+                                        Ver planos <ArrowRight className="w-5 h-5 shrink-0" strokeWidth={3} />
                                     </NeoButton>
                                 </Link>
                             </div>
-                            <div className="mt-6 flex items-center gap-4 text-sm font-bold uppercase text-zinc-600">
-                                <div className="flex -space-x-3">
-                                    <div className="w-10 h-10 rounded-full border-2 border-black bg-zinc-200"></div>
-                                    <div className="w-10 h-10 rounded-full border-2 border-black bg-zinc-300"></div>
-                                    <div className="w-10 h-10 rounded-full border-2 border-black bg-zinc-400"></div>
-                                </div>
-                                <p>Junte-se a Centenas de Leitores</p>
+                            <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-bold text-zinc-700">
+                                <span>Sem cadastro. Leia 8 páginas agora no celular ou computador.</span>
+                                <Link
+                                    href="#amostra"
+                                    className="text-black underline decoration-2 underline-offset-4 hover:text-[#10B981] transition-colors duration-200 ease-out"
+                                >
+                                    Ver todas as 3 amostras grátis ↓
+                                </Link>
                             </div>
                         </motion.div>
 
@@ -176,6 +189,81 @@ export function LandingClient({ products }: { products: ProductCard[] }) {
                             {/* Um bloco invisivel para manter a altura */}
                             <div className="h-[500px] w-full invisible"></div>
                         </motion.div>
+                    </div>
+                </section>
+
+                {/* 1.5. Degustação Imediata (Amostra Grátis sem Login) */}
+                <section id="amostra" className="py-20 px-6 md:px-12 bg-white border-t-4 border-black">
+                    <div className="max-w-7xl mx-auto">
+                        <div className="max-w-3xl mb-12">
+                            <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tight leading-[0.95] text-black mb-4">
+                                Teste grátis antes de comprar
+                            </h2>
+                            <p className="text-lg md:text-xl font-serif text-zinc-700 leading-relaxed">
+                                Clique em qualquer material abaixo para abrir a amostra agora, sem criar conta e sem cartão.
+                            </p>
+                        </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                            {[
+                                {
+                                    title: "O Plano de Redenção",
+                                    audience: "Teologia Viva · 8 páginas grátis",
+                                    description: "Veja como o estudo conecta a história bíblica de Gênesis ao Apocalipse com leitura leve.",
+                                    coverUrl: "/images/ebooks/plano-de-redencao-capa.png",
+                                    href: "/read/o-plano-de-redencao?from=home",
+                                    accent: "bg-[#FDE047]",
+                                    cta: "Ler 8 páginas grátis",
+                                },
+                                {
+                                    title: "Visão Geral do Antigo Testamento",
+                                    audience: "Teologia Viva · 8 páginas grátis",
+                                    description: "Explore a panorâmica dos 39 livros do Antigo Testamento direto no leitor do app.",
+                                    coverUrl: "/images/ebooks/visao-geral-vt-capa.png",
+                                    href: "/read/visao-geral-velho-testamento?from=home",
+                                    accent: "bg-[#10B981]",
+                                    cta: "Ler 8 páginas grátis",
+                                },
+                                {
+                                    title: "Desenhos Bíblicos para Colorir",
+                                    audience: "Kit Fun Bible Kids · 3 páginas grátis",
+                                    description: "Confira o estilo visual das atividades infantis prontas para usar em casa ou na igreja.",
+                                    coverUrl: "/images/covers/desenhos-biblicos.png",
+                                    href: "/read/desenhos-biblicos?from=home",
+                                    accent: "bg-[#A855F7]",
+                                    cta: "Ver amostra grátis",
+                                },
+                            ].map((sample) => (
+                                <Link
+                                    key={sample.href}
+                                    href={sample.href}
+                                    className="group flex flex-col bg-[#FFFBEB] border-4 border-black shadow-[8px_8px_0px_0px_#000] hover:-translate-y-1 hover:shadow-[10px_10px_0px_0px_#000] transition-[transform,box-shadow] duration-200 ease-out"
+                                >
+                                    <div className={`${sample.accent} border-b-4 border-black p-6 flex items-center justify-center h-64`}>
+                                        <img
+                                            src={sample.coverUrl}
+                                            alt={`Capa de ${sample.title}`}
+                                            className="h-52 w-auto object-contain border-4 border-black shadow-[6px_6px_0px_0px_#000] group-hover:scale-[1.03] transition-transform duration-200 ease-out"
+                                        />
+                                    </div>
+                                    <div className="p-6 flex-1 flex flex-col">
+                                        <p className="text-sm font-bold text-zinc-600 mb-2">
+                                            {sample.audience}
+                                        </p>
+                                        <h3 className="text-2xl font-black tracking-tight text-black mb-3 leading-tight">
+                                            {sample.title}
+                                        </h3>
+                                        <p className="text-base font-serif text-zinc-700 leading-relaxed mb-6 flex-1">
+                                            {sample.description}
+                                        </p>
+                                        <div className="inline-flex items-center justify-between w-full bg-black text-white group-hover:bg-[#10B981] group-hover:text-black border-2 border-black px-5 py-3.5 font-black uppercase text-sm tracking-wide transition-colors duration-200 ease-out">
+                                            <span>{sample.cta}</span>
+                                            <ArrowRight className="w-5 h-5 shrink-0" strokeWidth={3} />
+                                        </div>
+                                    </div>
+                                </Link>
+                            ))}
+                        </div>
                     </div>
                 </section>
 

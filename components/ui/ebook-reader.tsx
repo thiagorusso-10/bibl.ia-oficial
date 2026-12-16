@@ -9,10 +9,19 @@ interface EbookReaderProps {
     title: string;
     slug: string;
     returnUrl?: string;
+    returnLabel?: string;
+    isSample?: boolean;
     children: React.ReactNode;
 }
 
-export function EbookReader({ title, slug, returnUrl = "/learn", children }: EbookReaderProps) {
+export function EbookReader({
+    title,
+    slug,
+    returnUrl = "/learn",
+    returnLabel = "Voltar para o App",
+    isSample = false,
+    children,
+}: EbookReaderProps) {
     const [theme, setTheme] = useState<"light" | "dark">("light");
     const [fontSize, setFontSize] = useState<"text-base" | "text-lg" | "text-xl">("text-lg");
     const [progress, setProgress] = useState(0);
@@ -64,8 +73,8 @@ export function EbookReader({ title, slug, returnUrl = "/learn", children }: Ebo
         <div className={`fixed inset-0 z-50 flex flex-col transition-colors duration-300 ${theme === "dark" ? "bg-zinc-950 text-zinc-100 dark" : "bg-[#FFFBEB] text-black"}`}>
             <header className={`shrink-0 flex items-center justify-between p-4 border-b-4 transition-colors ${theme === "dark" ? "border-zinc-800 bg-zinc-900" : "border-black bg-white"}`}>
                 <div className="flex items-center gap-4">
-                    <Link href={returnUrl}>
-                        <NeoButton variant="outline" className={`p-3 ${theme === "dark" ? "border-zinc-700 bg-zinc-800 text-white hover:bg-zinc-700 hover:shadow-none" : ""}`}>
+                    <Link href={returnUrl} aria-label={returnLabel}>
+                        <NeoButton variant="outline" aria-label={returnLabel} className={`p-3 ${theme === "dark" ? "border-zinc-700 bg-zinc-800 text-white hover:bg-zinc-700 hover:shadow-none" : ""}`}>
                             <ArrowLeft className="w-5 h-5" />
                         </NeoButton>
                     </Link>
@@ -73,7 +82,23 @@ export function EbookReader({ title, slug, returnUrl = "/learn", children }: Ebo
                 </div>
 
                 <div className="flex items-center gap-2">
-                    <NeoButton onClick={toggleTheme} variant="outline" className={`p-3 ${theme === "dark" ? "border-zinc-700 bg-zinc-800 text-[#FDE047] hover:bg-zinc-700 hover:shadow-none" : "text-[#A855F7]"}`}>
+                    {isSample && (
+                        <Link href="/precos">
+                            <NeoButton
+                                variant="primary"
+                                size="sm"
+                                className="bg-[#10B981] text-black hover:bg-black hover:text-[#10B981] border-2 border-black font-black px-3 sm:px-4 shadow-[3px_3px_0px_0px_#000] hover:shadow-none transition-colors duration-200 ease-out"
+                            >
+                                Ver planos
+                            </NeoButton>
+                        </Link>
+                    )}
+                    <NeoButton
+                        onClick={toggleTheme}
+                        variant="outline"
+                        aria-label={theme === "light" ? "Ativar modo escuro" : "Ativar modo claro"}
+                        className={`p-3 ${theme === "dark" ? "border-zinc-700 bg-zinc-800 text-[#FDE047] hover:bg-zinc-700 hover:shadow-none" : "text-[#A855F7]"}`}
+                    >
                         {theme === "light" ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
                     </NeoButton>
                 </div>
@@ -95,15 +120,17 @@ export function EbookReader({ title, slug, returnUrl = "/learn", children }: Ebo
                     {/* The MDX Content renders here */}
                     {children}
 
-                    <div className={`mt-24 p-8 border-4 text-center max-w-3xl mx-auto ${theme === "dark" ? "border-zinc-800 bg-zinc-900" : "border-black bg-[#FDE047] shadow-[8px_8px_0px_#000]"}`}>
-                        <h3 className="font-black text-2xl md:text-3xl uppercase mb-2">Fim da Leitura</h3>
-                        <p className="font-bold font-serif mb-8 text-lg">Você chegou ao fim deste conteúdo. Que a palavra ressoe no seu coração!</p>
-                        <Link href={returnUrl}>
-                            <NeoButton size="lg" className={`w-full md:w-auto px-12 ${theme === "dark" ? "bg-zinc-100 text-black border-zinc-700 hover:shadow-none" : "bg-black text-white hover:bg-[#A855F7] hover:text-black border-2 shadow-[4px_4px_0px_#000] hover:shadow-none hover:translate-y-1 hover:translate-x-1"}`}>
-                                Voltar para o App
-                            </NeoButton>
-                        </Link>
-                    </div>
+                    {!isSample && (
+                        <div className={`mt-24 p-8 border-4 text-center max-w-3xl mx-auto ${theme === "dark" ? "border-zinc-800 bg-zinc-900" : "border-black bg-[#FDE047] shadow-[8px_8px_0px_#000]"}`}>
+                            <h3 className="font-black text-2xl md:text-3xl uppercase mb-2">Fim da Leitura</h3>
+                            <p className="font-bold font-serif mb-8 text-lg">Você chegou ao fim deste conteúdo. Que a palavra ressoe no seu coração!</p>
+                            <Link href={returnUrl}>
+                                <NeoButton size="lg" className={`w-full md:w-auto px-12 ${theme === "dark" ? "bg-zinc-100 text-black border-zinc-700 hover:shadow-none" : "bg-black text-white hover:bg-[#A855F7] hover:text-black border-2 shadow-[4px_4px_0px_#000] hover:shadow-none hover:translate-y-1 hover:translate-x-1"}`}>
+                                    {returnLabel}
+                                </NeoButton>
+                            </Link>
+                        </div>
+                    )}
                 </div>
             </main>
         </div>

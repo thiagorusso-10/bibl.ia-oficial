@@ -183,18 +183,16 @@ export default async function ReadPage({ params, searchParams }: PageProps) {
     const resolvedSearchParams = await searchParams;
     const from = resolvedSearchParams?.from;
 
-    const content = CONTENT_MAP[slug];
-    if (!content) {
+    if (!Object.hasOwn(CONTENT_MAP, slug)) {
         notFound();
     }
+    const content = CONTENT_MAP[slug];
 
     const isKidsStory = content.kind === "kids-story";
     const isKidsContent =
         content.kind === "kids-story" || content.kind === "kids-activity";
-    const returnUrl =
-        from === "kids" || isKidsContent ? "/kids" : "/learn";
 
-    // Autorização derivada estritamente do conteúdo no servidor (nunca de searchParams)
+    // Autorização derivada estritamente do conteúdo no servidor (visitantes sem login veem apenas a amostra)
     const user = await getCurrentUser();
     let hasAccess = false;
 
@@ -205,11 +203,26 @@ export default async function ReadPage({ params, searchParams }: PageProps) {
         );
     }
 
+    const returnUrl =
+        from === "home" || !user
+            ? "/"
+            : from === "kids" || isKidsContent
+              ? "/kids"
+              : "/learn";
+    const returnLabel =
+        returnUrl === "/" ? "Voltar ao início" : "Voltar para o App";
+
     // Amostra: 8 páginas para ebooks longos, 3 páginas para materiais Kids
     const samplePagesCount = content.kind === "ebook" ? 8 : 3;
 
     return (
-        <EbookReader title={content.title} slug={slug} returnUrl={returnUrl}>
+        <EbookReader
+            title={content.title}
+            slug={slug}
+            returnUrl={returnUrl}
+            returnLabel={returnLabel}
+            isSample={!hasAccess}
+        >
             <PdfEbookViewer
                 fileUrl={content.pdfPath}
                 isSample={!hasAccess}
