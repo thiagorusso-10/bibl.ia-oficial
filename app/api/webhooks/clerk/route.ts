@@ -4,6 +4,8 @@ import { WebhookEvent } from "@clerk/nextjs/server";
 import { db } from "@/db";
 import { users } from "@/db/schema";
 import { eq } from "drizzle-orm";
+import { normalizeEmail } from "@/lib/kiwify";
+import { reconcilePendingPurchases } from "@/lib/access";
 
 export async function POST(req: Request) {
     const SIGNING_SECRET = process.env.CLERK_WEBHOOK_SECRET;
@@ -25,8 +27,7 @@ export async function POST(req: Request) {
         return new Response("Missing svix headers", { status: 400 });
     }
 
-    const payload = await req.json();
-    const body = JSON.stringify(payload);
+    const body = await req.text();
 
     let event: WebhookEvent;
 
@@ -45,15 +46,32 @@ export async function POST(req: Request) {
     switch (event.type) {
         case "user.created":
         case "user.updated": {
-            const { id, email_addresses, first_name, last_name } = event.data;
-            const primaryEmail =
-                email_addresses?.[0]?.email_address ?? "unknown@example.com";
+            const {
+                id,
+                email_addresses,
+                primary_email_address_id,
+                first_name,
+                last_name,
+            } = event.data;
+            const primaryEmailObj =
+                email_addresses?.find(
+                    (e) => e.id === primary_email_address_id
+                ) ?? email_addresses?.[0];
+            const rawEmail = primaryEmailObj?.email_address ?? "";
+            const primaryEmail = rawEmail ? normalizeEmail(rawEmail) : "";
             const fullName = [first_name, last_name]
                 .filter(Boolean)
                 .join(" ")
                 .trim();
 
-            await db
+            if (!primaryEmail || !primaryEmail.includes("@")) {
+                console.warn(
+                    `[Clerk Webhook] Skipping user ${id} without valid email`
+                );
+                break;
+            }
+
+            const [savedUser] = await db
                 .insert(users)
                 .values({
                     clerkId: id,
@@ -67,7 +85,35 @@ export async function POST(req: Request) {
                         name: fullName || null,
                         updatedAt: new Date(),
                     },
-                });
+                })
+                .returning();
+
+            const verifiedEmails = (email_addresses ?? [])
+                .filter((e) => e.verification?.status === "verified")
+                .map((e) => normalizeEmail(e.email_address))
+                .filter((e) => e.includes("@"));
+
+            if (savedUser && verifiedEmails.length > 0) {
+                try {
+                    let totalLinked = 0;
+                    for (const verifiedEmail of verifiedEmails) {
+                        totalLinked += await reconcilePendingPurchases(
+                            savedUser.id,
+                            verifiedEmail
+                        );
+                    }
+                    if (totalLinked > 0) {
+                        console.log(
+                            `[Clerk Webhook] Reconciled ${totalLinked} pending purchase(s) for ${primaryEmail}`
+                        );
+                    }
+                } catch (reconcileErr) {
+                    console.error(
+                        "[Clerk Webhook] Failed to reconcile pending purchases:",
+                        reconcileErr
+                    );
+                }
+            }
 
             console.log(
                 `[Clerk Webhook] User ${event.type}: ${primaryEmail} (${id})`

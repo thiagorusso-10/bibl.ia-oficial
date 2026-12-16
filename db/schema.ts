@@ -7,6 +7,8 @@ import {
     integer,
     boolean,
     timestamp,
+    uniqueIndex,
+    index,
 } from "drizzle-orm/pg-core";
 
 // Enums
@@ -89,18 +91,28 @@ export const products = pgTable("products", {
     createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
-// Purchases — records of completed purchases
-export const purchases = pgTable("purchases", {
-    id: uuid("id").defaultRandom().primaryKey(),
-    userId: uuid("user_id")
-        .notNull()
-        .references(() => users.id, { onDelete: "cascade" }),
-    productId: uuid("product_id")
-        .notNull()
-        .references(() => products.id, { onDelete: "cascade" }),
-    kiwifyOrderId: varchar("kiwify_order_id", { length: 255 }),
-    kiwifyEmail: varchar("kiwify_email", { length: 255 }),
-    status: varchar("status", { length: 50 }).default("approved").notNull(),
-    purchasedAt: timestamp("purchased_at").defaultNow().notNull(),
-});
+// Purchases — records of completed purchases (userId nullable for pre-signup purchases)
+export const purchases = pgTable(
+    "purchases",
+    {
+        id: uuid("id").defaultRandom().primaryKey(),
+        userId: uuid("user_id").references(() => users.id, {
+            onDelete: "cascade",
+        }),
+        productId: uuid("product_id")
+            .notNull()
+            .references(() => products.id, { onDelete: "cascade" }),
+        kiwifyOrderId: varchar("kiwify_order_id", { length: 255 }),
+        kiwifyEmail: varchar("kiwify_email", { length: 255 }),
+        status: varchar("status", { length: 50 }).default("approved").notNull(),
+        purchasedAt: timestamp("purchased_at").defaultNow().notNull(),
+    },
+    (table) => [
+        uniqueIndex("purchases_order_product_unique").on(
+            table.kiwifyOrderId,
+            table.productId
+        ),
+        index("purchases_kiwify_email_idx").on(table.kiwifyEmail),
+    ]
+);
 
