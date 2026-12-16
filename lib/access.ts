@@ -47,13 +47,26 @@ export async function hasAccessToCollection(
             )
         );
 
+    const normalizeSlug = (value: string) => {
+        const trimmed = value.trim();
+        return trimmed === "plano-de-redencao" ? "o-plano-de-redencao" : trimmed;
+    };
+
+    const normalizedSlug = normalizeSlug(collectionSlug);
+    if (!normalizedSlug) return false;
+
     // Check if any purchased product unlocks this collection
     return userPurchases.some((p) => {
         if (!p.collectionSlugs) return false;
-        const slugs = p.collectionSlugs.split(",").map((s) => s.trim());
+        const slugs = p.collectionSlugs
+            .split(",")
+            .map(normalizeSlug)
+            .filter(Boolean);
         return slugs.some(
             (s) =>
-                s === collectionSlug || s.startsWith(`${collectionSlug}:`)
+                s === normalizedSlug ||
+                normalizedSlug.startsWith(`${s}:`) ||
+                s.startsWith(`${normalizedSlug}:`)
         );
     });
 }

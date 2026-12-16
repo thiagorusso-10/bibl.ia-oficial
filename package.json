@@ -5,10 +5,14 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "db:push": "drizzle-kit push",
+    "db:seed": "tsx db/seed-all.ts",
+    "db:setup": "drizzle-kit push --force && tsx db/seed-all.ts"
   },
   "dependencies": {
     "@clerk/nextjs": "^6.37.5",
+    "@neondatabase/serverless": "^1.2.2",
     "@tailwindcss/typography": "^0.5.10",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

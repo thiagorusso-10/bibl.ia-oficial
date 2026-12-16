@@ -95,3 +95,63 @@ export const PRODUCT_META: Record<string, ProductMeta> = {
         ],
     },
 };
+
+export const FALLBACK_PRODUCTS: ProductCard[] = [
+    {
+        slug: "ebook-plano-redencao",
+        title: "O Plano de Redenção",
+        description: "Ebook completo sobre o plano redentor de Deus.",
+        priceInCents: 1990,
+        ...PRODUCT_META["ebook-plano-redencao"],
+    },
+    {
+        slug: "ebook-visao-vt",
+        title: "Visão Geral do VT",
+        description: "Ebook panorâmico dos 39 livros do Antigo Testamento.",
+        priceInCents: 1990,
+        ...PRODUCT_META["ebook-visao-vt"],
+    },
+    {
+        slug: "ebook-visao-nt",
+        title: "Visão Geral do NT",
+        description: "Ebook panorâmico dos 27 livros do Novo Testamento.",
+        priceInCents: 1990,
+        ...PRODUCT_META["ebook-visao-nt"],
+    },
+    {
+        slug: "kids-atividades",
+        title: "Kids — Atividades Bíblicas",
+        description: "10 atividades bíblicas divertidas para imprimir.",
+        priceInCents: 2790,
+        ...PRODUCT_META["kids-atividades"],
+    },
+    {
+        slug: "kids-historias",
+        title: "Kids — Histórias Bíblicas",
+        description: "10 histórias bíblicas ilustradas para crianças.",
+        priceInCents: 2790,
+        ...PRODUCT_META["kids-historias"],
+    },
+    {
+        slug: "combo-ebooks",
+        title: "🎁 COMBO — Todos os Ebooks",
+        description: "Os 3 ebooks teológicos com desconto especial.",
+        priceInCents: 3990,
+        ...PRODUCT_META["combo-ebooks"],
+    },
+    {
+        slug: "combo-kids",
+        title: "🎁 COMBO — Kids Completo",
+        description: "Atividades + Histórias bíblicas para crianças.",
+        priceInCents: 3990,
+        ...PRODUCT_META["combo-kids"],
+    },
+    {
+        slug: "combo-tudo",
+        title: "🏆 COMBO TUDO — Acesso Total",
+        description:
+            "Todos os ebooks + todo o conteúdo kids. O melhor custo-benefício!",
+        priceInCents: 5990,
+        ...PRODUCT_META["combo-tudo"],
+    },
+];
