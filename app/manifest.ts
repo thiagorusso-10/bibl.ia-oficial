@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
         description: "Plataforma de ensino teológico e atividades bíblicas.",
         start_url: "/",
         display: "standalone",
-        background_color: "#fafafa",
-        theme_color: "#ffffff",
+        background_color: "#FFFBEB",
+        theme_color: "#FFFBEB",
         icons: [
             {
                 src: "/icons/icon-192x192.png",

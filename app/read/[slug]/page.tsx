@@ -11,6 +11,7 @@ export const viewport: Viewport = {
     initialScale: 1,
     maximumScale: 5,
     userScalable: true,
+    viewportFit: "cover",
 };
 
 interface PageProps {
@@ -225,6 +226,8 @@ export default async function ReadPage({ params, searchParams }: PageProps) {
         >
             <PdfEbookViewer
                 fileUrl={content.pdfPath}
+                slug={slug}
+                title={content.title}
                 isSample={!hasAccess}
                 isLandscape={isKidsStory}
                 samplePagesCount={samplePagesCount}

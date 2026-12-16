@@ -8,6 +8,7 @@ import { NeoCard } from "@/components/ui/neo-card";
 import { NeoButton } from "@/components/ui/neo-button";
 import { AnimatedCard } from "@/components/ui/animated-card";
 import { BookOpen, Baby, ArrowRight, Sparkles, Trophy, Flame, Star, Heart } from "lucide-react";
+import { InstallAppBanner } from "@/components/pwa/install-app-banner";
 
 interface DashboardClientProps {
     ebooks: any[];
@@ -84,6 +85,8 @@ export function DashboardClient({ ebooks, completedCount, kidsCount }: Dashboard
                     </motion.div>
                 </div>
             </motion.section>
+
+            <InstallAppBanner />
 
             {/* STATS BAR - POP CARDS */}
             <motion.div

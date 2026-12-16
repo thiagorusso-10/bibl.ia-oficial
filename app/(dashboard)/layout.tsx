@@ -19,7 +19,7 @@ export default async function DashboardLayout({
             <Navbar />
 
             {/* Content */}
-            <main className="max-w-6xl mx-auto px-6 py-8">{children}</main>
+            <main className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-28 md:pb-10">{children}</main>
         </div>
     );
 }

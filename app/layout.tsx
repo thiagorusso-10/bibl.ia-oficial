@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     title: "BIBL.IA OFICIAL",
     description: "Estudo Teológico & Fun Bible Kids",
   },
-  manifest: "/manifest.json",
+  manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
@@ -47,11 +47,11 @@ export const metadata: Metadata = {
 };
 
 export const viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#FFFBEB",
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false, // App-like feel
+  maximumScale: 5,
+  userScalable: true,
   viewportFit: "cover",
 };
 

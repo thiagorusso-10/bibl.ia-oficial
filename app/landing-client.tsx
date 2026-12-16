@@ -74,9 +74,9 @@ export function LandingClient({ products }: { products: ProductCard[] }) {
                 </div>
             </nav>
 
-            <main className="pt-32 pb-0">
+            <main className="pt-24 md:pt-28 pb-0">
                 {/* 1. Hero Section Explosivo */}
-                <section className="px-6 md:px-12 max-w-7xl mx-auto mb-32 relative">
+                <section className="px-6 md:px-12 max-w-7xl mx-auto mb-20 md:mb-28 relative">
                     <div className="grid lg:grid-cols-2 gap-16 items-center">
                         <motion.div
                             initial={{ opacity: 0, x: -50 }}
@@ -95,7 +95,7 @@ export function LandingClient({ products }: { products: ProductCard[] }) {
                                 </span>
                             </motion.div>
 
-                            <h1 className="text-6xl md:text-8xl font-black uppercase tracking-tighter leading-[0.85] mb-8 relative">
+                            <h1 className="text-5xl sm:text-6xl md:text-7xl xl:text-8xl font-black uppercase tracking-tighter leading-[0.88] mb-6 relative">
                                 Descubra a <br />
                                 <span className="relative inline-block mt-2">
                                     <span className="absolute inset-0 bg-[#FDE047] -skew-x-3 border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]"></span>
@@ -105,19 +105,19 @@ export function LandingClient({ products }: { products: ProductCard[] }) {
                                 <span className="text-[#A855F7]"> Limpo.</span>
                             </h1>
 
-                            <p className="text-2xl font-serif italic text-zinc-700 mb-10 leading-relaxed border-l-4 border-black pl-6">
+                            <p className="text-xl md:text-2xl font-serif italic text-zinc-700 mb-7 leading-relaxed border-l-4 border-black pl-6">
                                 A única plataforma que une <strong>Teologia Viva</strong> para você e o <strong>Kit Fun Bible</strong> para as crianças, sem complicação e com design impecável.
                             </p>
 
                             <div className="flex flex-col sm:flex-row gap-4">
                                 <Link href="/read/o-plano-de-redencao?from=home" className="w-full sm:w-auto">
-                                    <NeoButton variant="primary" size="lg" className="w-full sm:w-auto bg-[#FDE047] text-black hover:bg-[#10B981] border-4 border-black text-lg sm:text-xl py-7 px-8 font-black uppercase shadow-[6px_6px_0px_0px_#000] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[4px_4px_0px_0px_#000] transition-[transform,background-color,box-shadow] duration-200 ease-out flex items-center justify-center gap-3">
-                                        <BookOpen className="w-6 h-6 shrink-0" strokeWidth={3} />
+                                    <NeoButton variant="primary" size="lg" className="w-full sm:w-auto bg-[#FDE047] text-black hover:bg-[#10B981] border-4 border-black text-base sm:text-lg py-5 px-7 font-black uppercase whitespace-nowrap shadow-[6px_6px_0px_0px_#000] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[4px_4px_0px_0px_#000] transition-[transform,background-color,box-shadow] duration-200 ease-out flex items-center justify-center gap-3">
+                                        <BookOpen className="w-5 h-5 shrink-0" strokeWidth={3} />
                                         Ler amostra grátis
                                     </NeoButton>
                                 </Link>
                                 <Link href="#planos" className="w-full sm:w-auto">
-                                    <NeoButton variant="primary" size="lg" className="w-full sm:w-auto bg-black text-white hover:bg-zinc-800 border-4 border-black text-lg sm:text-xl py-7 px-8 font-black uppercase shadow-[6px_6px_0px_0px_rgba(0,0,0,0.25)] hover:shadow-none transition-[transform,background-color,box-shadow] duration-200 ease-out flex items-center justify-center gap-3">
+                                    <NeoButton variant="primary" size="lg" className="w-full sm:w-auto bg-black text-white hover:bg-zinc-800 border-4 border-black text-base sm:text-lg py-5 px-7 font-black uppercase whitespace-nowrap shadow-[6px_6px_0px_0px_rgba(0,0,0,0.25)] hover:shadow-none transition-[transform,background-color,box-shadow] duration-200 ease-out flex items-center justify-center gap-3">
                                         Ver planos <ArrowRight className="w-5 h-5 shrink-0" strokeWidth={3} />
                                     </NeoButton>
                                 </Link>
@@ -301,7 +301,7 @@ export function LandingClient({ products }: { products: ProductCard[] }) {
                                     <div className="font-black tracking-widest uppercase text-sm">Painel de Acesso</div>
                                 </div>
                                 {/* Body Mockup (Split Pane) */}
-                                <div className="flex bg-[url('/texture.png')] min-h-[400px]">
+                                <div className="flex bg-zinc-50 min-h-[400px]">
                                     {/* Sidebar Mockup (Hidden on mobile) */}
                                     <div className="hidden md:flex flex-col w-1/4 border-r-4 border-black bg-white p-6 justify-between">
                                         <div>
@@ -534,7 +534,6 @@ export function LandingClient({ products }: { products: ProductCard[] }) {
 
                                         {/* Mockup Area para Combos Normais */}
                                         <div className="bg-zinc-100 border-b-4 border-black relative overflow-hidden h-56 flex items-center justify-center group-hover:bg-zinc-200 transition-colors">
-                                            <div className="absolute inset-0 bg-[url('/texture.png')] mix-blend-overlay opacity-30"></div>
 
                                             {product.slug === 'combo-ebooks' && (
                                                 <div className="relative w-full h-full flex items-center justify-center pt-8">

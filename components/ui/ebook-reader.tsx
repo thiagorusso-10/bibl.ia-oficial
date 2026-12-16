@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { ArrowLeft, Moon, Sun, Type } from "lucide-react";
+import { ArrowLeft, Moon, Sun } from "lucide-react";
 import { NeoButton } from "@/components/ui/neo-button";
 
 interface EbookReaderProps {
@@ -28,20 +28,18 @@ export function EbookReader({
     const scrollRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
-        const savedTheme = localStorage.getItem("readerTheme") as "light" | "dark";
-        if (savedTheme) setTheme(savedTheme);
-        const savedFontSize = localStorage.getItem("readerFontSize") as any;
-        if (savedFontSize) setFontSize(savedFontSize);
-
-        // Smooth restore progress after a short delay
-        setTimeout(() => {
-            const savedProgress = localStorage.getItem(`readerProgress-${slug}`);
-            if (savedProgress && scrollRef.current) {
-                const totalHeight = scrollRef.current.scrollHeight - scrollRef.current.clientHeight;
-                scrollRef.current.scrollTop = totalHeight * (parseFloat(savedProgress) / 100);
-            }
-        }, 100);
-        // eslint-disable-next-line react-hooks/exhaustive-deps
+        try {
+            const savedTheme = localStorage.getItem("readerTheme") as "light" | "dark";
+            if (savedTheme) setTheme(savedTheme);
+            const savedFontSize = localStorage.getItem("readerFontSize") as
+                | "text-base"
+                | "text-lg"
+                | "text-xl"
+                | null;
+            if (savedFontSize) setFontSize(savedFontSize);
+        } catch {
+            // Storage indisponível
+        }
     }, []);
 
     const handleScroll = () => {
@@ -52,33 +50,28 @@ export function EbookReader({
         const totalHeight = scrollHeight - clientHeight;
         const calculatedProgress = (scrollTop / totalHeight) * 100;
         setProgress(calculatedProgress);
-
-        localStorage.setItem(`readerProgress-${slug}`, calculatedProgress.toString());
     };
 
     const toggleTheme = () => {
         const newTheme = theme === "light" ? "dark" : "light";
         setTheme(newTheme);
-        localStorage.setItem("readerTheme", newTheme);
-    };
-
-    const cycleFontSize = () => {
-        const sizes = ["text-base", "text-lg", "text-xl"] as const;
-        const nextIndex = (sizes.indexOf(fontSize) + 1) % sizes.length;
-        setFontSize(sizes[nextIndex]);
-        localStorage.setItem("readerFontSize", sizes[nextIndex]);
+        try {
+            localStorage.setItem("readerTheme", newTheme);
+        } catch {
+            // Safari privado ou storage indisponível
+        }
     };
 
     return (
         <div className={`fixed inset-0 z-50 flex flex-col transition-colors duration-300 ${theme === "dark" ? "bg-zinc-950 text-zinc-100 dark" : "bg-[#FFFBEB] text-black"}`}>
             <header className={`shrink-0 flex items-center justify-between p-4 border-b-4 transition-colors ${theme === "dark" ? "border-zinc-800 bg-zinc-900" : "border-black bg-white"}`}>
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-3 min-w-0">
                     <Link href={returnUrl} aria-label={returnLabel}>
-                        <NeoButton variant="outline" aria-label={returnLabel} className={`p-3 ${theme === "dark" ? "border-zinc-700 bg-zinc-800 text-white hover:bg-zinc-700 hover:shadow-none" : ""}`}>
+                        <NeoButton variant="outline" aria-label={returnLabel} className={`p-2.5 sm:p-3 ${theme === "dark" ? "border-zinc-700 bg-zinc-800 text-white hover:bg-zinc-700 hover:shadow-none" : ""}`}>
                             <ArrowLeft className="w-5 h-5" />
                         </NeoButton>
                     </Link>
-                    <h1 className={`font-black uppercase tracking-widest text-sm md:text-base hidden sm:block truncate max-w-xs md:max-w-md ${theme === "dark" ? "text-zinc-300" : "text-black"}`}>{title}</h1>
+                    <h1 className={`font-black uppercase tracking-wide text-xs sm:text-sm md:text-base truncate max-w-[140px] sm:max-w-xs md:max-w-md ${theme === "dark" ? "text-zinc-200" : "text-black"}`}>{title}</h1>
                 </div>
 
                 <div className="flex items-center gap-2">
