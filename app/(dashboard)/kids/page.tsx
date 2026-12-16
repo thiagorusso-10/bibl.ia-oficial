@@ -7,6 +7,7 @@ import { KidsClient, type KidsActivity, type KidsStory } from "./kids-client";
 const FALLBACK_ACTIVITIES: KidsActivity[] = [
     {
         id: "caca-palavras",
+        slug: "caca-palavras",
         title: "Caça Palavras Bíblico",
         category: "Caça Palavras",
         description:
@@ -16,6 +17,7 @@ const FALLBACK_ACTIVITIES: KidsActivity[] = [
     },
     {
         id: "caligrafia",
+        slug: "caligrafia",
         title: "Caligrafia Bíblica",
         category: "Caligrafia",
         description:
@@ -25,6 +27,7 @@ const FALLBACK_ACTIVITIES: KidsActivity[] = [
     },
     {
         id: "caminhos-biblicos",
+        slug: "caminhos-biblicos",
         title: "Caminhos Bíblicos",
         category: "Caminhos",
         description:
@@ -34,6 +37,7 @@ const FALLBACK_ACTIVITIES: KidsActivity[] = [
     },
     {
         id: "cruzadinha",
+        slug: "cruzadinha",
         title: "Cruzadinha Bíblica",
         category: "Cruzadinha",
         description:
@@ -43,6 +47,7 @@ const FALLBACK_ACTIVITIES: KidsActivity[] = [
     },
     {
         id: "desenhos-biblicos",
+        slug: "desenhos-biblicos",
         title: "Desenhos Bíblicos para Colorir",
         category: "Colorir",
         description:
@@ -52,6 +57,7 @@ const FALLBACK_ACTIVITIES: KidsActivity[] = [
     },
     {
         id: "detetive",
+        slug: "detetive",
         title: "Detetive Bíblico",
         category: "Detetive",
         description:
@@ -61,6 +67,7 @@ const FALLBACK_ACTIVITIES: KidsActivity[] = [
     },
     {
         id: "matematica-biblica",
+        slug: "matematica-biblica",
         title: "Matemática Bíblica",
         category: "Matemática",
         description:
@@ -70,6 +77,7 @@ const FALLBACK_ACTIVITIES: KidsActivity[] = [
     },
     {
         id: "pesquisa",
+        slug: "pesquisa",
         title: "Pesquisa Bíblica",
         category: "Pesquisa",
         description:
@@ -79,6 +87,7 @@ const FALLBACK_ACTIVITIES: KidsActivity[] = [
     },
     {
         id: "quiz",
+        slug: "quiz",
         title: "Quiz Bíblico",
         category: "Quiz",
         description:
@@ -88,6 +97,7 @@ const FALLBACK_ACTIVITIES: KidsActivity[] = [
     },
     {
         id: "ligue-as-sombras",
+        slug: "ligue-as-sombras",
         title: "Ligue as Sombras",
         category: "Ligue as Sombras",
         description:
@@ -101,6 +111,7 @@ const FALLBACK_ACTIVITIES: KidsActivity[] = [
 const FALLBACK_STORIES: KidsStory[] = [
     {
         id: "davi-contra-golias",
+        slug: "davi-contra-golias",
         title: "Davi contra Golias",
         number: 1,
         description:
@@ -111,6 +122,7 @@ const FALLBACK_STORIES: KidsStory[] = [
     },
     {
         id: "pesca-milagrosa",
+        slug: "pesca-milagrosa",
         title: "A Pesca Milagrosa",
         number: 2,
         description:
@@ -121,6 +133,7 @@ const FALLBACK_STORIES: KidsStory[] = [
     },
     {
         id: "ressurreicao-de-lazaro",
+        slug: "ressurreicao-de-lazaro",
         title: "Ressurreição de Lázaro",
         number: 3,
         description:
@@ -131,6 +144,7 @@ const FALLBACK_STORIES: KidsStory[] = [
     },
     {
         id: "estrada-de-damasco",
+        slug: "estrada-de-damasco",
         title: "O Milagre na Estrada de Damasco",
         number: 4,
         description:
@@ -141,6 +155,7 @@ const FALLBACK_STORIES: KidsStory[] = [
     },
     {
         id: "jose-do-egito",
+        slug: "jose-do-egito",
         title: "José do Egito",
         number: 5,
         description:
@@ -151,6 +166,7 @@ const FALLBACK_STORIES: KidsStory[] = [
     },
     {
         id: "profeta-elias",
+        slug: "profeta-elias",
         title: "O Profeta Elias",
         number: 6,
         description:
@@ -161,6 +177,7 @@ const FALLBACK_STORIES: KidsStory[] = [
     },
     {
         id: "profeta-daniel",
+        slug: "profeta-daniel",
         title: "O Profeta Daniel",
         number: 7,
         description:
@@ -171,6 +188,7 @@ const FALLBACK_STORIES: KidsStory[] = [
     },
     {
         id: "milagre-em-cana",
+        slug: "milagre-em-cana",
         title: "O Milagre em Caná",
         number: 8,
         description:
@@ -181,6 +199,7 @@ const FALLBACK_STORIES: KidsStory[] = [
     },
     {
         id: "sansao",
+        slug: "sansao",
         title: "Sansão",
         number: 9,
         description:
@@ -191,6 +210,7 @@ const FALLBACK_STORIES: KidsStory[] = [
     },
     {
         id: "obediencia-de-lo",
+        slug: "obediencia-de-lo",
         title: "A Obediência de Ló",
         number: 10,
         description:
@@ -237,11 +257,25 @@ export const metadata = {
     description: "Atividades e histórias bíblicas ilustradas para crianças.",
 };
 
+function extractSlugFromFileUrl(fileUrl: string | null, fallback: string) {
+    if (!fileUrl) return fallback;
+    const match = fileUrl.match(/\/([^/?#]+)\.pdf(?:$|[?#])/i);
+    return match ? match[1] : fallback;
+}
+
+const ACTIVITY_DESC_BY_SLUG = new Map(
+    FALLBACK_ACTIVITIES.map((a) => [a.slug, a.description])
+);
+const STORY_DESC_BY_SLUG = new Map(
+    FALLBACK_STORIES.map((s) => [s.slug, s.description])
+);
+
 export default async function KidsZonePage() {
     let activities: KidsActivity[] = FALLBACK_ACTIVITIES;
     let stories: KidsStory[] = [...FALLBACK_STORIES];
 
-    let hasAccess = false;
+    let hasActivitiesAccess = false;
+    let hasStoriesAccess = false;
     let completedIds: string[] = [];
 
     try {
@@ -251,11 +285,14 @@ export default async function KidsZonePage() {
         ]);
 
         if (user) {
-            const [access, completed] = await Promise.all([
-                hasAccessToCollection(user.id, "fun-bible-kids"),
-                getCompletedItemIds(user.id),
-            ]);
-            hasAccess = access;
+            const [activitiesAccess, storiesAccess, completed] =
+                await Promise.all([
+                    hasAccessToCollection(user.id, "fun-bible-kids:atividades"),
+                    hasAccessToCollection(user.id, "fun-bible-kids:historias"),
+                    getCompletedItemIds(user.id),
+                ]);
+            hasActivitiesAccess = activitiesAccess;
+            hasStoriesAccess = storiesAccess;
             completedIds = [...completed];
         }
 
@@ -266,27 +303,35 @@ export default async function KidsZonePage() {
             );
 
             if (pdfs.length > 0) {
-                activities = pdfs.map((r) => ({
-                    id: r.id,
-                    title: r.title,
-                    category: r.categoryTag ?? "Atividade",
-                    description: "",
-                    coverUrl:
-                        CATEGORY_COVER[r.categoryTag ?? ""] ??
-                        "/images/covers/caca-palavras.png",
-                    fileUrl: r.fileUrl ?? "",
-                }));
+                activities = pdfs.map((r) => {
+                    const slug = extractSlugFromFileUrl(r.fileUrl, r.id);
+                    return {
+                        id: r.id,
+                        slug,
+                        title: r.title,
+                        category: r.categoryTag ?? "Atividade",
+                        description: ACTIVITY_DESC_BY_SLUG.get(slug) ?? "",
+                        coverUrl:
+                            CATEGORY_COVER[r.categoryTag ?? ""] ??
+                            "/images/covers/caca-palavras.png",
+                        fileUrl: r.fileUrl ?? "",
+                    };
+                });
             }
 
             if (slides.length > 0) {
                 stories = slides.map((r, i) => {
-                    const meta = STORY_META[(i + 1) as keyof typeof STORY_META] ?? { emoji: "📖", color: "bg-[#FEF08A]" };
+                    const slug = extractSlugFromFileUrl(r.fileUrl, r.id);
+                    const meta = STORY_META[
+                        (i + 1) as keyof typeof STORY_META
+                    ] ?? { emoji: "📖", color: "bg-[#FEF08A]" };
                     return {
                         id: r.id,
+                        slug,
                         title: r.title,
                         number: i + 1,
-                        description: "",
-                        fileUrl: r.fileUrl ?? "",
+                        description: STORY_DESC_BY_SLUG.get(slug) ?? "",
+                        fileUrl: hasStoriesAccess ? (r.fileUrl ?? "") : "",
                         ...meta,
                     };
                 });
@@ -296,5 +341,13 @@ export default async function KidsZonePage() {
         // DB unreachable — use fallback
     }
 
-    return <KidsClient activities={activities} stories={stories} hasAccess={hasAccess} completedIds={completedIds} />;
+    return (
+        <KidsClient
+            activities={activities}
+            stories={stories}
+            hasActivitiesAccess={hasActivitiesAccess}
+            hasStoriesAccess={hasStoriesAccess}
+            completedIds={completedIds}
+        />
+    );
 }

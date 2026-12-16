@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Viewport } from "next";
 import { EbookReader } from "@/components/ui/ebook-reader";
-import { PdfEbookViewer } from "@/components/ui/pdf-ebook-viewer";
+import { PdfEbookViewerClient } from "@/components/ui/pdf-ebook-viewer-client";
 import { getCurrentUser, hasAccessToCollection } from "@/lib/access";
 
 export const dynamic = "force-dynamic";
@@ -224,7 +224,7 @@ export default async function ReadPage({ params, searchParams }: PageProps) {
             returnLabel={returnLabel}
             isSample={!hasAccess}
         >
-            <PdfEbookViewer
+            <PdfEbookViewerClient
                 fileUrl={content.pdfPath}
                 slug={slug}
                 title={content.title}
